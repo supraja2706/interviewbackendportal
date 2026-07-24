@@ -20,13 +20,19 @@ mongoose
     console.log("✅ MongoDB Connected");
   })
   .catch((err) => {
-    console.log("❌ MongoDB Error:", err);
+    console.log("❌ MongoDB Error:", err.message);
   });
 
 app.use("/api/candidates", candidateRoutes);
 
-const PORT = process.env.PORT || 5000;
+/* Local computer-la run pannumbodhu mattum server start aagum */
+if (require.main === module) {
+  const PORT = process.env.PORT || 5000;
 
-app.listen(PORT, () => {
-  console.log(`🚀 Server Running on Port ${PORT}`);
-});
+  app.listen(PORT, () => {
+    console.log(`🚀 Server Running on Port ${PORT}`);
+  });
+}
+
+/* Vercel Express app-ai use pannum */
+module.exports = app;
